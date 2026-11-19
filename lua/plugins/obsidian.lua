@@ -13,18 +13,21 @@ require("render-markdown").setup {
 
 vim.keymap.set("n", "<leader>mt", ":RenderMarkdown toggle<CR>", { desc = "[T]oggle Render Markdown" })
 
+local vault = vim.fn.expand "~/Downloads/enrique-perez-obsidian/"
+local daily_notes = vim.json.decode(table.concat(vim.fn.readfile(vault .. ".obsidian/daily-notes.json"), "\n"))
+
 require("obsidian").setup {
   workspaces = {
     {
       name = "personal",
-      path = "~/Downloads/enrique-perez-obsidian/",
+      path = vault,
     },
   },
   completion = {
     min_chars = 2,
   },
   daily_notes = {
-    folder = "2.Areas/Parloa/Daily Planning",
+    folder = daily_notes.folder,
     date_format = "%Y-%m-%d",
   },
   new_notes_location = "current_dir",
@@ -62,12 +65,11 @@ require("obsidian").setup {
 
 -- Obsidian keymaps
 vim.keymap.set("n", "<leader>od", "<cmd>ObsidianToday<CR>", { desc = "Open Today's [D]aily Note" })
-vim.keymap.set("n", "<leader>om", "<cmd>ObsidianTomorrow<CR>", { desc = "Open To[m]orrow's Daily Note" })
 vim.keymap.set("n", "<leader>oo", "<cmd>ObsidianOpen<CR>", { desc = "[O]pen in Obsidian" })
-vim.keymap.set("n", "<leader>os", ":ObsidianSearch<CR>", { desc = "[S]earch Notes" })
+vim.keymap.set("n", "<leader>os", "<cmd>ObsidianSearch<CR>", { desc = "[S]earch Notes" })
 vim.keymap.set({ "n", "v" }, "<leader>ol", ":ObsidianLink<CR>", { desc = "[L]ink Selection to Note" })
-vim.keymap.set("n", "<leader>ok", ":ObsidianLinks<CR>", { desc = "Search Lin[k]s in Buffer" })
-vim.keymap.set("n", "<leader>ot", ":ObsidianTags<CR>", { desc = "Search for [T]ags Ocurrences" })
+vim.keymap.set("n", "<leader>ok", "<cmd>ObsidianLinks<CR>", { desc = "Search Lin[k]s in Buffer" })
+vim.keymap.set("n", "<leader>ot", "<cmd>ObsidianTags<CR>", { desc = "Search for [T]ags Ocurrences" })
 
 -- ObsidianNew skips the daily-notes folder and any file outside the vault.
 vim.keymap.set("n", "<leader>on", function()
