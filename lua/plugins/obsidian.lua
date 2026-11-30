@@ -28,7 +28,7 @@ require("obsidian").setup {
   },
   daily_notes = {
     folder = daily_notes.folder,
-    date_format = "%Y-%m-%d",
+    date_format = "%d-%m-%Y",
   },
   new_notes_location = "current_dir",
   preferred_link_style = "markdown",
