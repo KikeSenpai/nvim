@@ -30,7 +30,7 @@ vim.keymap.set("n", "<leader>jl", builtin.jumplist, { desc = "Open Jump[l]ist" }
 
 vim.keymap.set("n", "<leader>/", function()
   builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown {
-    winblend = 10,
+    winblend = vim.env.REX_BLOCK ~= nil and 0 or 10,
     previewer = false,
     prompt_title = "Live grep in current buffer",
   })

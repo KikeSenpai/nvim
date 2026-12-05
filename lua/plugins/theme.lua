@@ -1,5 +1,4 @@
 local M = {}
-local glass_tint = vim.env.REX_BLOCK ~= nil and "#292e42" or nil
 
 local current_theme = {
   plugin = "https://github.com/folke/tokyonight.nvim",
@@ -8,22 +7,14 @@ local current_theme = {
   setup = function()
     require("tokyonight").setup {
       style = "storm",
-      transparent = glass_tint ~= nil,
-      on_highlights = function(highlights)
-        if glass_tint then
-          highlights.StatusLine.bg = glass_tint
-          highlights.StatusLineNC.bg = glass_tint
-          highlights.CursorLine.bg = glass_tint
-          highlights.ColorColumn.bg = glass_tint
-        end
-      end,
+      transparent = vim.env.REX_BLOCK ~= nil,
     }
   end,
   palette = function()
     local colors = require("tokyonight.colors").setup { style = "storm" }
     return {
-      bg_dark = glass_tint or colors.bg_statusline or colors.bg_dark,
-      bg_mid = glass_tint or colors.fg_gutter,
+      bg_dark = colors.bg_statusline or colors.bg_dark,
+      bg_mid = colors.fg_gutter,
       fg = colors.fg_sidebar or colors.fg_dark or colors.fg,
       dark = colors.black or colors.bg_dark,
       blue = colors.blue,
