@@ -78,7 +78,6 @@ stylua --check .
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git diff signs |
 | [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim) | Breadcrumb navigation |
-| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim) | AI code completion |
 | [obsidian.nvim](https://github.com/epwalsh/obsidian.nvim) | Obsidian vault integration |
 | [mini.nvim](https://github.com/echasnovski/mini.nvim) | Collection of small utilities |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Keybinding hints |
