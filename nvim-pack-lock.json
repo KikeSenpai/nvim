@@ -52,6 +52,10 @@
       "rev": "402ee6c6ec8ea44b22330446c8fb4e615fd3953e",
       "src": "https://github.com/echasnovski/mini.nvim"
     },
+    "no-neck-pain.nvim": {
+      "rev": "eed15030b83a0460cd07bb343b18417ea562a3ab",
+      "src": "https://github.com/shortcuts/no-neck-pain.nvim"
+    },
     "nvim-colorizer.lua": {
       "rev": "149fbd9f5e25511b0a8bad3ccecd43d1bc584f86",
       "src": "https://github.com/catgoose/nvim-colorizer.lua"

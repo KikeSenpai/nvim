@@ -28,6 +28,7 @@ require("which-key").setup {
     { "<leader>j", group = "[J]ump anywhere" },
     { "<leader>l", group = "[L]SP" },
     { "<leader>m", group = "[M]arkdown" },
+    { "<leader>n", group = "[N]o Neck Pain" },
     { "<leader>o", group = "[O]bsidian" },
     { "<leader>p", group = "S[p]ell Checking" },
     { "<leader>s", group = "[S]earch" },
